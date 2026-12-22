@@ -4,6 +4,7 @@ import Category from '@/interfaces/Category'
 import { API_URL } from '@/constants/Global'
 import Menu from '@/interfaces/Menu'
 import RestaurantView from '@/components/RestaurantView'
+import { friendlyErrorMessage } from '@/utils/FetchHelper'
 
 interface Props {
     params: Promise<{ restaurant?: string }>
@@ -44,6 +45,18 @@ export default async function RestaurantPage({ params }: Props) {
             />
         )
     } catch (error) {
-        return <div>Error: {error instanceof Error ? error.message : 'An error occurred'}</div>
+        return (
+            <>
+                <header className="header">
+                    <p className="header-label">{restaurantId}</p>
+                    <Link href="/">
+                        <span className="list-item">Back</span>
+                    </Link>
+                </header>
+                <div className="contents">
+                    <div className="error-message">{friendlyErrorMessage(error)}</div>
+                </div>
+            </>
+        )
     }
 }

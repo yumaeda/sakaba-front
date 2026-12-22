@@ -2,6 +2,7 @@
  * @author Yukitaka Maeda [yumaeda@gmail.com]
  */
 import Restaurant from '@/interfaces/Restaurant'
+import Video from '@/interfaces/Video'
 import { API_URL } from '@/constants/Global'
 import Address from './Address'
 import DishPhotoList from './DishPhotoList'
@@ -18,9 +19,14 @@ export default async function RestaurantList(props: Props) {
     const { restaurants } = props
     const showAllRestaurants = typeof window !== 'undefined' ? localStorage.getItem('hideClosedRestaurants') !== "1" : true
 
-    const videosRes = await fetch(`${API_URL}/videos/`, { headers: {} })
-    const videosData = await videosRes.json()
-    const videos = JSON.parse(JSON.stringify(videosData.body))
+    let videos: Video[] = []
+    try {
+        const videosRes = await fetch(`${API_URL}/videos/`, { headers: {} })
+        const videosData = await videosRes.json()
+        videos = JSON.parse(JSON.stringify(videosData.body)) || []
+    } catch {
+        // Videos are non-critical; silently ignore fetch errors
+    }
 
     return (
         <ul className="shop-list">
@@ -44,7 +50,7 @@ export default async function RestaurantList(props: Props) {
                                 <PhoneNumber tel={openRestaurant.tel} />
                             </div>
                             <RestaurantVideoList
-                                videos={videos ? videos.filter((video: { restaurant_id: string }) => video.restaurant_id == restaurantId) : null}
+                                videos={videos.filter((video: Video) => video.restaurant_id == restaurantId)}
                             />
                         </li>
                     )

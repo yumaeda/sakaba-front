@@ -8,6 +8,7 @@ import Genre from '@/interfaces/Genre'
 import Photo from '@/interfaces/Photo'
 import RestaurantInfo from '@/interfaces/RestaurantInfo'
 import LatestPhotoList from '@/components/LatestPhotoList'
+import { friendlyErrorMessage } from '@/utils/FetchHelper'
 
 export default async function HomePage() {
   const cookieStore = await cookies()
@@ -62,8 +63,18 @@ export default async function HomePage() {
          }
 
   if (error) {
-    return <div>Error: {error.message}</div>
-        }
+    return (
+              <>
+                <header className="header">
+                    <p className="header-label">酒場 s</p>
+                    <Link className="list-item" href="/geolocation">現在地を更新</Link>
+                  </header>
+                  <div className="contents">
+                    <div className="error-message">{friendlyErrorMessage(error)}</div>
+                  </div>
+                </>
+              )
+            }
 
   return (
           <>

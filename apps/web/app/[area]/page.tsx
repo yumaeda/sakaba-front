@@ -4,6 +4,7 @@ import { LATITUDE_KEY, LONGITUDE_KEY } from '@/constants/StorageKeys'
 import RestaurantList from '@/components/RestaurantList'
 import Link from 'next/link'
 import { cookies } from 'next/headers'
+import { friendlyErrorMessage } from '@/utils/FetchHelper'
 
 interface PageProps {
   params: Promise<{ area?: string }>
@@ -56,7 +57,7 @@ export default async function AreaPage({ params }: PageProps) {
                      </Link>
                    </header>
                    <div className="contents">
-                     <div>Error: {error.message}</div>
+                     <div className="error-message">{friendlyErrorMessage(error)}</div>
                    </div>
                  </>
                )
