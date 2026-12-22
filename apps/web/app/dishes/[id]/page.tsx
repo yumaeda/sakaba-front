@@ -5,6 +5,7 @@ import { API_URL, BASE_LATITUDE, BASE_LONGITUDE } from '@/constants/Global'
 import { LATITUDE_KEY, LONGITUDE_KEY } from '@/constants/StorageKeys'
 import RestaurantList from '@/components/RestaurantList'
 import { cookies } from 'next/headers'
+import { friendlyErrorMessage } from '@/utils/FetchHelper'
 
 interface PageProps {
   params: Promise<{ id: string }>
@@ -48,7 +49,7 @@ export default async function DishesPage({ params }: PageProps) {
                  </Link>
                </header>
                <div className="contents">
-                 <div>Error: {error.message}</div>
+                 <div className="error-message">{friendlyErrorMessage(error)}</div>
                </div>
              </>
             )

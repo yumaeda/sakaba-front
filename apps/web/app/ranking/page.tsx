@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { API_URL, IMG_URL } from '@/constants/Global'
+import { friendlyErrorMessage } from '@/utils/FetchHelper'
 
 interface Ranking {
   dish: string
@@ -28,8 +29,23 @@ export default async function RankingPage() {
     const data = await res.json()
     rankings = JSON.parse(JSON.stringify(data.body))
   } catch (error) {
-    return <div>Error: {(error as Error).message}</div>
-  }
+    return (
+              <>
+                <header className="header">
+                  <Link href="/">
+                    <picture className="back-image-container">
+                      <source type="image/webp" media="(min-width: 150px)" srcSet={`${imageDir}/back.webp`} />
+                      <img src={`${imageDir}/back.png`} className="back-image" alt="Back" />
+                    </picture>
+                  </Link>
+                  <p className="header-label">フードランキング</p>
+                </header>
+                <div className="contents">
+                  <div className="error-message">{friendlyErrorMessage(error)}</div>
+                </div>
+              </>
+            )
+          }
 
   // Group rankings by dish
   const groupedByDish: DishGroup[] = rankings

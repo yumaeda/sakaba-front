@@ -3,6 +3,7 @@ import Genre from '@/interfaces/Genre'
 import Link from 'next/link'
 import { API_URL, BASE_LATITUDE, BASE_LONGITUDE } from '@/constants/Global'
 import RestaurantList from '@/components/RestaurantList'
+import { friendlyErrorMessage } from '@/utils/FetchHelper'
 
 interface PageProps {
   params: Promise<{ id: string }>
@@ -42,7 +43,7 @@ export default async function GenresPage({ params }: PageProps) {
                     </Link>
                   </header>
                   <div className="contents">
-                    <div>Error: {error.message}</div>
+                    <div className="error-message">{friendlyErrorMessage(error)}</div>
                   </div>
                 </>
                )
