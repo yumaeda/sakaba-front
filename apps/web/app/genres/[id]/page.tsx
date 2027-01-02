@@ -5,6 +5,7 @@ import { API_URL } from '@/constants/Global'
 import RestaurantList from '@/components/RestaurantList'
 import { friendlyErrorMessage } from '@/utils/FetchHelper'
 import { getGeolocationFromCookies } from '@/utils/GeolocationCookie'
+import { GENRE_IMAGE_MAP } from '@/utils/genreImages'
 
 interface PageProps {
   params: Promise<{ id: string }>
@@ -35,10 +36,21 @@ export default async function GenresPage({ params }: PageProps) {
     error = e as Error
         }
 
+  const backgroundImage = GENRE_IMAGE_MAP[genre.name]
+
+  const headerStyle = backgroundImage
+    ? {
+        backgroundImage: `url(/images/genres/${backgroundImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+      }
+    : undefined
+
   if (error) {
     return (
              <>
-               <header className="header">
+               <header className="header" style={headerStyle}>
                    <p className="header-label">{genre.name}</p>
                    <Link href="/">
                      <span className="list-item">Back</span>
@@ -53,7 +65,7 @@ export default async function GenresPage({ params }: PageProps) {
 
   return (
               <>
-                <header className="header">
+                <header className="header" style={headerStyle}>
                     <p className="header-label">{genre.name}</p>
                     <Link href="/">
                       <span className="list-item">Back</span>
