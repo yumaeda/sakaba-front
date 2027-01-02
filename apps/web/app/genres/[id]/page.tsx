@@ -10,6 +10,28 @@ interface PageProps {
   params: Promise<{ id: string }>
 }
 
+const GENRE_IMAGE_MAP: Record<string, string> = {
+  '寿司': 'sushi.png',
+  '焼鳥': 'yakitori.png',
+  '焼肉': 'yakiniku.png',
+  'ジンギスカン': 'jingisukan.png',
+  'イタリアン': 'italian.png',
+  'おでん': 'oden.png',
+  'もんじゃ焼き': 'monjya.png',
+  '魚介・海鮮': 'kaisen.png',
+  'フレンチ': 'french.png',
+  '居酒屋': 'izakaya.png',
+  '天ぷら': 'tenpura.png',
+  'バー': 'bar.png',
+  'もつ焼き': 'motsuyaki.png',
+  'スナック': 'snack.png',
+  'ワインバー': 'winebar.png',
+  '鉄板焼': 'teppanyaki.png',
+  '蕎麦': 'soba.png',
+  'ステーキ': 'steak.png',
+  '串揚げ': 'kushiage.png',
+}
+
 export default async function GenresPage({ params }: PageProps) {
   const { latitude, longitude } = await getGeolocationFromCookies()
   const resolvedParams = await params
@@ -35,10 +57,21 @@ export default async function GenresPage({ params }: PageProps) {
     error = e as Error
         }
 
+  const backgroundImage = GENRE_IMAGE_MAP[genre.name]
+
+  const headerStyle = backgroundImage
+    ? {
+        backgroundImage: `url(/images/genres/${backgroundImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+      }
+    : undefined
+
   if (error) {
     return (
              <>
-               <header className="header">
+               <header className="header" style={headerStyle}>
                    <p className="header-label">{genre.name}</p>
                    <Link href="/">
                      <span className="list-item">Back</span>
@@ -53,7 +86,7 @@ export default async function GenresPage({ params }: PageProps) {
 
   return (
               <>
-                <header className="header">
+                <header className="header" style={headerStyle}>
                     <p className="header-label">{genre.name}</p>
                     <Link href="/">
                       <span className="list-item">Back</span>
