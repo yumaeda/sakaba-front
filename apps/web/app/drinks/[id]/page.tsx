@@ -2,14 +2,19 @@ import Restaurant from '@/interfaces/Restaurant'
 import Drink from '@/interfaces/Drink'
 import Link from 'next/link'
 import { API_URL, BASE_LATITUDE, BASE_LONGITUDE } from '@/constants/Global'
+import { LATITUDE_KEY, LONGITUDE_KEY } from '@/constants/StorageKeys'
 import RestaurantList from '@/components/RestaurantList'
 import { friendlyErrorMessage } from '@/utils/FetchHelper'
+import { cookies } from 'next/headers'
 
 interface PageProps {
   params: Promise<{ id: string }>
 }
 
 export default async function DrinksPage({ params }: PageProps) {
+  const cookieStore = await cookies()
+  const latitude = cookieStore.get(LATITUDE_KEY)?.value || BASE_LATITUDE
+  const longitude = cookieStore.get(LONGITUDE_KEY)?.value || BASE_LONGITUDE
   const resolvedParams = await params
   const id = resolvedParams?.id || ''
   const drinkId = Number(id)
@@ -19,7 +24,7 @@ export default async function DrinksPage({ params }: PageProps) {
   let error: Error | undefined
 
   try {
-    const restaurantsRes = await fetch(`${API_URL}/restaurants/drinks/${drinkId}/${BASE_LATITUDE}/${BASE_LONGITUDE}`, {
+    const restaurantsRes = await fetch(`${API_URL}/restaurants/drinks/${drinkId}/${latitude}/${longitude}`, {
       headers: {},
             })
     const data = await restaurantsRes.json()
