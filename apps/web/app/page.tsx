@@ -8,6 +8,7 @@ import RestaurantInfo from '@/interfaces/RestaurantInfo'
 import LatestPhotoList from '@/components/LatestPhotoList'
 import { friendlyErrorMessage } from '@/utils/FetchHelper'
 import { getGeolocationFromCookies } from '@/utils/GeolocationCookie'
+import { GENRE_IMAGE_MAP } from '@/utils/genreImages'
 
 export default async function HomePage() {
   const { latitude, longitude } = await getGeolocationFromCookies()
@@ -153,13 +154,22 @@ export default async function HomePage() {
                  </ul>
                  <h4 className="navigation-label">Genre</h4>
                   <ul className="navigation-list">
-                    {genres.map((genre: Genre) => (
-                         <li className="navigation-item" key={`genre-${genre.id}`}>
-                           <span>
-                             <Link className="list-item" href={`/genres/${genre.id}/`}>{genre.name}</Link>
-                           </span>
-                          </li>
-                         ))}
+                    {genres.map((genre: Genre) => {
+                      const bgImage = GENRE_IMAGE_MAP[genre.name]
+                      return (
+                        <li className="navigation-item" key={`genre-${genre.id}`}
+                          style={bgImage ? {
+                            backgroundImage: `url(/images/genres/${bgImage})`,
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            backgroundRepeat: 'no-repeat',
+                          } : undefined}>
+                          <span>
+                            <Link className="list-item" href={`/genres/${genre.id}/`}>{genre.name}</Link>
+                          </span>
+                         </li>
+                      )
+                    })}
                   </ul>
                  <h4 className="navigation-label">Dish</h4>
                   <ul className="navigation-list">

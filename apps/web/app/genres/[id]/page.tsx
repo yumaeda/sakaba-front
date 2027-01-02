@@ -5,6 +5,7 @@ import { API_URL } from '@/constants/Global'
 import RestaurantList from '@/components/RestaurantList'
 import { friendlyErrorMessage } from '@/utils/FetchHelper'
 import { getGeolocationFromCookies } from '@/utils/GeolocationCookie'
+import { GENRE_IMAGE_MAP } from '@/utils/genreImages'
 
 interface PageProps {
   params: Promise<{ id: string }>
