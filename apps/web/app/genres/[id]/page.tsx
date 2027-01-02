@@ -1,15 +1,17 @@
 import Restaurant from '@/interfaces/Restaurant'
 import Genre from '@/interfaces/Genre'
 import Link from 'next/link'
-import { API_URL, BASE_LATITUDE, BASE_LONGITUDE } from '@/constants/Global'
+import { API_URL } from '@/constants/Global'
 import RestaurantList from '@/components/RestaurantList'
 import { friendlyErrorMessage } from '@/utils/FetchHelper'
+import { getGeolocationFromCookies } from '@/utils/GeolocationCookie'
 
 interface PageProps {
   params: Promise<{ id: string }>
 }
 
 export default async function GenresPage({ params }: PageProps) {
+  const { latitude, longitude } = await getGeolocationFromCookies()
   const resolvedParams = await params
   const id = resolvedParams?.id || ''
 
@@ -18,7 +20,7 @@ export default async function GenresPage({ params }: PageProps) {
   let error: Error | undefined
 
   try {
-    const restaurantsRes = await fetch(`${API_URL}/restaurants/genres/${id}/${BASE_LATITUDE}/${BASE_LONGITUDE}`, {
+    const restaurantsRes = await fetch(`${API_URL}/restaurants/genres/${id}/${latitude}/${longitude}`, {
       headers: {},
          })
     const data = await restaurantsRes.json()
