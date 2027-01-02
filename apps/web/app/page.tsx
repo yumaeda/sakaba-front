@@ -8,28 +8,7 @@ import RestaurantInfo from '@/interfaces/RestaurantInfo'
 import LatestPhotoList from '@/components/LatestPhotoList'
 import { friendlyErrorMessage } from '@/utils/FetchHelper'
 import { getGeolocationFromCookies } from '@/utils/GeolocationCookie'
-
-const GENRE_IMAGE_MAP: Record<string, string> = {
-  '寿司': 'sushi.png',
-  '焼鳥': 'yakitori.png',
-  '焼肉': 'yakiniku.png',
-  'ジンギスカン': 'jingisukan.png',
-  'イタリアン': 'italian.png',
-  'おでん': 'oden.png',
-  'もんじゃ焼き': 'monjya.png',
-  '魚介・海鮮': 'kaisen.png',
-  'フレンチ': 'french.png',
-  '居酒屋': 'izakaya.png',
-  '天ぷら': 'tenpura.png',
-  'バー': 'bar.png',
-  'もつ焼き': 'motsuyaki.png',
-  'スナック': 'snack.png',
-  'ワインバー': 'winebar.png',
-  '鉄板焼': 'teppanyaki.png',
-  '蕎麦': 'soba.png',
-  'ステーキ': 'steak.png',
-  '串揚げ': 'kushiage.png',
-}
+import { GENRE_IMAGE_MAP } from '@/utils/genreImages'
 
 export default async function HomePage() {
   const { latitude, longitude } = await getGeolocationFromCookies()
