@@ -1,7 +1,5 @@
 import Link from 'next/link'
-import { cookies } from 'next/headers'
-import { API_URL, BASE_LATITUDE, BASE_LONGITUDE } from '@/constants/Global'
-import { LATITUDE_KEY, LONGITUDE_KEY } from '@/constants/StorageKeys'
+import { API_URL } from '@/constants/Global'
 import Dish from '@/interfaces/Dish'
 import Drink from '@/interfaces/Drink'
 import Genre from '@/interfaces/Genre'
@@ -9,11 +7,10 @@ import Photo from '@/interfaces/Photo'
 import RestaurantInfo from '@/interfaces/RestaurantInfo'
 import LatestPhotoList from '@/components/LatestPhotoList'
 import { friendlyErrorMessage } from '@/utils/FetchHelper'
+import { getGeolocationFromCookies } from '@/utils/GeolocationCookie'
 
 export default async function HomePage() {
-  const cookieStore = await cookies()
-  const latitude = cookieStore.get(LATITUDE_KEY)?.value || BASE_LATITUDE
-  const longitude = cookieStore.get(LONGITUDE_KEY)?.value || BASE_LONGITUDE
+  const { latitude, longitude } = await getGeolocationFromCookies()
 
   let dishes: Dish[] = []
   let drinks: Drink[] = []

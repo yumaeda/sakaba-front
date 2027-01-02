@@ -1,19 +1,16 @@
 import Restaurant from '@/interfaces/Restaurant'
-import { API_URL, BASE_LATITUDE, BASE_LONGITUDE } from '@/constants/Global'
-import { LATITUDE_KEY, LONGITUDE_KEY } from '@/constants/StorageKeys'
+import { API_URL } from '@/constants/Global'
 import RestaurantList from '@/components/RestaurantList'
 import Link from 'next/link'
-import { cookies } from 'next/headers'
 import { friendlyErrorMessage } from '@/utils/FetchHelper'
+import { getGeolocationFromCookies } from '@/utils/GeolocationCookie'
 
 interface PageProps {
   params: Promise<{ area?: string }>
 }
 
 export default async function AreaPage({ params }: PageProps) {
-  const cookieStore = await cookies()
-  const latitude = cookieStore.get(LATITUDE_KEY)?.value || BASE_LATITUDE
-  const longitude = cookieStore.get(LONGITUDE_KEY)?.value || BASE_LONGITUDE
+  const { latitude, longitude } = await getGeolocationFromCookies()
   const resolvedParams = await params
   const area = resolvedParams?.area || ''
 
