@@ -1,4 +1,5 @@
 import * as React from 'react'
+import Link from 'next/link'
 import camelcaseKeys from 'camelcase-keys'
 import Category from '@/interfaces/Category'
 import { API_URL } from '@/constants/Global'
